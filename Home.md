@@ -9,4 +9,9 @@ This is the documentation for the sequence. The sequence is intended to work in 
 - DSOC_AP175_ASI16200
 - MAURERTOWN_TOA130
 
-The 
+However, it can be customized to work with other equipment combinations. The wiki will be broken down into several parts focusing on a different aspect of the sequence.
+
+- Design Goals
+- Basic Concepts
+- Customizing For Your Equipment
+- Starting The Sequence
