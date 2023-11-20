@@ -6,7 +6,7 @@ This is the documentation for the sequence. The sequence is intended to work in 
 - DSOC_CERAVOLO
 - DSOC_AP305
 - DSOC_AP175_ML16200
-- DSOC_AP175_ASI16200
+- DSOC_AT60_ASI16200
 - MAURERTOWN_TOA130
 
 However, it can be customized to work with other equipment combinations. The wiki will be broken down into several parts focusing on a different aspect of the sequence.
@@ -15,3 +15,5 @@ However, it can be customized to work with other equipment combinations. The wik
 - Basic Concepts
 - Customizing For Your Equipment
 - Starting The Sequence
+
+coming real soon now.
