@@ -11,7 +11,7 @@ This is the documentation for the sequence. The sequence is intended to work in 
 
 However, it can be customized to work with other equipment combinations. The wiki will be broken down into several parts focusing on a different aspect of the sequence.
 
-- [Design Goals](/Design-Goals)
+- [Design Goals](https://github.com/ac4lt/autonomous-nina-sequence/wiki/Design-Goals)
 - Basic Concepts
 - Customizing For Your Equipment
 - Starting The Sequence
