@@ -1,0 +1,13 @@
+Before we get into the details of the sequence there are two global constants that must be defined for the sequence to work properly. These are named THIS_OBSERVATORY and RUN_CONTINUOUSLY. They are defined on the Sequencer Powerups page in NINA.
+
+<img width="1466" alt="Screenshot 2023-11-28 at 9 21 39 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/d0f6b241-6b8a-46ed-b202-9c6285a92cf8">
+
+Set THIS_OBSERVATORY to the integer you have chosen for your rig. The sequence comes from the repository with six predefined observatories so choose a number larger than that for your won.
+
+If you want the sequence to run forever so long as unfinished targets exist in the Target Scheduler database, set RUN_CONTINUOUSLY to 1. If you want the sequence to run one night and then stop, set it to 0.
+
+The sequence is broken up into two basic sections. The top section is a set of variable and constant declarations that the sequence uses to keep track of internal state. The bottom section is the sequence itself.
+
+When the sequence is run, it will initialize the variables and then it executes a Breakpoint instruction. The Breakpoint pauses the sequence and gives you a chance to set any variables if you want to enable flat or dark collection. Once you have set the appropriate variables, click the "continue" button on the instruction in the sequencer and the sequence will continue. You won't hit the breakpoint again unless you restart the sequence.
+
+The sequence itself is inside a container called "loop forever(ish)". The "(ish)" is because the sequence will end normally if Target Scheduler has no more active targets but, if RUN_CONTINUOUSLY is set to 1 and there are unfinished, active targets in the Target Scheduler database it will run forever.
