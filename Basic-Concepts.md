@@ -10,4 +10,8 @@ The sequence is broken up into two basic sections. The top section is a set of v
 
 When the sequence is run, it will initialize the variables and then it executes a Breakpoint instruction. The Breakpoint pauses the sequence and gives you a chance to set any variables if you want to enable flat or dark collection. Once you have set the appropriate variables, click the "continue" button on the instruction in the sequencer and the sequence will continue. You won't hit the breakpoint again unless you restart the sequence.
 
+For now, let's skip over the variable initialization and get to the logic. We'll return to how to deal with the variables once we have the basic structure in place.
+
 The sequence itself is inside a container called "loop forever(ish)". The "(ish)" is because the sequence will end normally if Target Scheduler has no more active targets but, if RUN_CONTINUOUSLY is set to 1 and there are unfinished, active targets in the Target Scheduler database it will run forever.
+
+Within Loop Forever(ish) there are several other containers each dedicated to a single purpose.
