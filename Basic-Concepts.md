@@ -12,6 +12,35 @@ When the sequence is run, it will initialize the variables and then it executes 
 
 For now, let's skip over the variable initialization and get to the logic. We'll return to how to deal with the variables once we have the basic structure in place.
 
+<img width="1564" alt="Screenshot 2023-12-01 at 3 32 43 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/06d8d47d-7c78-4bd1-b802-c7444c674ad3">
+
 The sequence itself is inside a container called "loop forever(ish)". The "(ish)" is because the sequence will end normally if Target Scheduler has no more active targets but, if RUN_CONTINUOUSLY is set to 1 and there are unfinished, active targets in the Target Scheduler database it will run forever.
 
 Within Loop Forever(ish) there are several other containers each dedicated to a single purpose.
+
+- check option consistency
+- daytime flats
+- daytime darks
+- evening flats
+- wait for dark enough
+- night loop
+- turn flat panel off
+- morning flats
+- power off
+- handle transition to next day
+
+##  Check Option Consistency
+
+## Daytime Flats
+
+## Evening Flats
+
+## Wait For Dark Enough
+
+## Turn Flat Panel Off
+
+## Morning Flats
+
+## Power Off
+
+## Handle Transition To Next Day
