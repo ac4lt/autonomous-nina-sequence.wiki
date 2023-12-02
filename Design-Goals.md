@@ -9,10 +9,10 @@ Goals:
 4. Keep track of the number of required calibration frames acquired even if this takes several days to complete.
 5. Run in several observatories with specific sequence sections for observatory-specific code.
 6. Build flat support to support Target Scheduler's upcoming flat support.
+7. Modular construction
 
 Not Goals:
 1. Efficiency: Target Scheduler is not trying to optimize how targets are acquired in any particular way so neither is this sequence.
 2. Sky Flats: The sequence does not support sky flats but may in the future.
-3. Flat Darks: Currently only a set of bin1 and bin2 bias and darks can be collected but support for flat darks may come in the future.
-4. Multiple exposures per binning: Currently the sequence assumes a single bin1 broadband exposure setting, a single bin2 broadband exposure setting and a single narrowband bin1 exposure setting. While these settings only apply to darks (Target Scheduler handles the actual light frame acquisition) it may limit some usages for automatic darks. I'm thinking about clean ways to support more values if a use case can be argued.
+3. Multiple exposures per binning: Currently the sequence assumes a single bin1 broadband exposure setting, a single bin2 broadband exposure setting and a single narrowband bin1 exposure setting. While these settings only apply to darks (Target Scheduler handles the actual light frame acquisition) it may limit some usages for automatic darks. I'm thinking about clean ways to support more values if a use case can be argued.
 
