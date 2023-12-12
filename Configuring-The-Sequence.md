@@ -16,3 +16,12 @@ By convention, constants have uppercase names (e.g. THIS_OBSERVATORY) and variab
 
 The THIS_OBSERVATORY constant is used to identify which set of equipment the sequence should power on and power off. For example, here is an example for the pre-defined SRO_PW14 observatory:
 
+<img width="806" alt="Screenshot 2023-12-11 at 11 11 40 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/39646b6b-7dcb-458a-acde-fc05ecbef509">
+<img width="806" alt="Screenshot 2023-12-11 at 11 11 56 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/f6b29a53-44e4-4bda-8ba5-73d80c780928">
+
+Here are the general groups of variables you need to set for your observatory:
+
+- desired_camera_temperature
+
+This is the temperature to which you want your camera cooled.
+
