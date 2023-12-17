@@ -5,11 +5,10 @@ However, Target Scheduler currently only deals with light frame acquisition. It 
 Goals:
 1. Make every possible effort to ensure that the telescope is now tracking when it isn't imaging.
 2. If desired, run the sequence 24/7 without user intervention so long as unfinished targets exist in the Target Scheduler database.
-3. Get flats, bias and dark frames upon user request without interrupting the running sequence.
+3. Get bias and dark frames upon user request without interrupting the running sequence.
 4. Keep track of the number of required calibration frames acquired even if this takes several days to complete.
 5. Run in several observatories with specific sequence sections for observatory-specific code.
-6. Build flat support to support Target Scheduler's upcoming flat support.
-7. Modular construction
+6. Modular construction
 
 Not Goals:
 1. Efficiency: Target Scheduler is not trying to optimize how targets are acquired in any particular way so neither is this sequence.
