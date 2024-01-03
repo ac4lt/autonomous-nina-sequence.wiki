@@ -1,12 +1,12 @@
-<img width="1564" alt="Screenshot 2023-12-01 at 3 32 43 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/06d8d47d-7c78-4bd1-b802-c7444c674ad3">
+<img width="1520" alt="Screenshot 2024-01-03 at 4 09 07 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/e96c116b-0d2a-4baa-9c33-d4d8cc56fc4e">
+
 
 The sequence itself is inside a container called "loop forever(ish)". The "(ish)" is because the sequence will end normally if Target Scheduler has no more active targets but, if RUN_CONTINUOUSLY is set to 1 and there are unfinished, active targets in the Target Scheduler database it will run forever.
 
 Within Loop Forever(ish) there are several other containers each dedicated to a single purpose.
 
 - check option consistency
-- daytime flats
-- daytime darks
+- day loop
 - evening flats
 - wait for dark enough
 - night loop
@@ -17,11 +17,13 @@ Within Loop Forever(ish) there are several other containers each dedicated to a 
 
 #  Check Option Consistency
 
-This container is responsible for producing warnings if darks or flats have been requested but no windows have been configured to acquire them.
+This container is responsible for producing warnings if darks have been requested but no windows have been configured to acquire them. It also produces a warning if at least one flat window has been enabled.
 
-# Daytime Flats
+# Daytime Loop
 
-Most people will not take daytime flats. It is only advisable if there is enough light control around the telescope to ensure the light on the flat panel is even. However, if the daytime flat window is active and flats have been requested then the sequence will acquire flats using the panel from just past dawn until sunset.
+This loop runs until 45 minutes until sunset. It will check every 15 minutes to see if flats or darks need to be taken (if daytime is an allowable window). If darks are requested by the user (by setting need_darks to 1) or Target Scheduler determines flats are needed then they will be acquired during this loop.
+
+The loop will stop taking flats or darks if the roof opens. If the roof closes before the loop finishes it will resume.
 
 # Evening Flats
 
