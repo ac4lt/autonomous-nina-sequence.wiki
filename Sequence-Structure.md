@@ -21,13 +21,13 @@ This container is responsible for producing warnings if darks have been requeste
 
 # Daytime Loop
 
-This loop runs until 45 minutes until sunset. It will check every 15 minutes to see if flats or darks need to be taken (if daytime is an allowable window). If darks are requested by the user (by setting need_darks to 1) or Target Scheduler determines flats are needed then they will be acquired during this loop.
+This loop runs until 45 minutes until sunset. It will check (using a Target Scheduler instruction) every 15 minutes to see if flats need to be taken (if daytime is an allowable window). If darks are requested by the user (by setting need_darks to 1) then the loop will begin taking darks at the earliest opportunity (if daytime is an allowable window).
 
 The loop will stop taking flats or darks if the roof opens. If the roof closes before the loop finishes it will resume.
 
 # Evening Flats
 
-During the period from sunset + 15 minutes until nautical dusk - 2 minutes the sequence will acquire flats if requested.
+During the period from sunset + 15 minutes until nautical dusk - 2 minutes the sequence will acquire flats if requested
 
 # Wait For Dark Enough
 
