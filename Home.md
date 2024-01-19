@@ -5,6 +5,7 @@ This sequence was intended to support six different equipment setups. All but on
 - [Design Goals](https://github.com/ac4lt/autonomous-nina-sequence/wiki/Design-Goals)
 - [Configuring The Sequence](https://github.com/ac4lt/autonomous-nina-sequence/wiki/Configuring-The-Sequence)
 - [Sequence Structure](https://github.com/ac4lt/autonomous-nina-sequence/wiki/Sequence-Structure)
+- [Configuring Target Scheduler](https://github.com/ac4lt/autonomous-nina-sequence/wiki/Configuring-Target-Scheduler)
 - Starting The Sequence
 
 coming real soon now.
