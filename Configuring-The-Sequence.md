@@ -52,6 +52,26 @@ Set this to 1 if your rig has a device like a flip-flat that can open and close.
 
 Set this to 1 if you are in an observatory where you do not control the roof directly. Set it to 0 if you do control the roof.
 
+# Roof Status
+
+If you are in an observatory where you control the roof then you probably have an ASCOM Dome driver configured in NINA. The Sequencer Powerups plugin will provide us with the roof status with the RoofStatus variable. However, if your roof is controlled outside of NINA (the normal condition if you are in a shared observatory) or you don't actually have a roof because you aren't in an observatory then you need to point Sequencer Powerups at a Roof Status file. Most shared observatories provide a file that contains the current roof status. Sequencer Powerups can read that file and pass the info on to the sequence. If you aren't in an observatory then make a file that contains the single word "OPEN" and set Sequencer Powerups to look for "OPEN" and it will report that the "roof" is always open.
+
+# Scripts
+
+The sequence expects three external scripts to exist. These are used to do things that currently aren't possible to do within NINA. The sequence expects them to exist but they need not actually do anything. The release zip file for the sequence contains scripts you can use. The startup and shutdown scripts contain a single comment and may be used as is. The SendToDiscord script needs to have a Discord webhook URL added to work. You can configure a webhook from within Discord (or have your server admin provide you with the hook).
+
+## startup.bat
+
+This script is called from the "power on" template. This is called after any observatory-specific activities happen. It can be used to turn power on if there isn't an ASCOM switch driver available. For those with 10Micron mounts it can "pulse" the mount to turn it on. Any power on related activities that can't be done from within NINA but can be accomplished from a Windows batch file can be done here.
+
+## shutdown.bat
+
+This is called from the "power off" container in the main sequence. It is called after the sequence disconnects from all the equipment (except for Switch, Observing Conditions and Safety Monitor) and after any observatory-specific NINA sequence happens. It can be used to turn off power when there is no ASCOM switch driver available. Users of 10micron mounts can use it to "pulse" the mount to turn it off. As with startup, any power off related activities that can't be done from NINA but can be done from a Windows batch file can be done here.
+
+## SendToDiscord.bat
+
+Although the Discord Alert plugin is a convenient way to send Discord messages from within NINA, it can't send formatted messages that show the state of the sequence, particularly the value of Sequencer Powerups variables. This script is used in those cases where the Discord Alert plugin cant' be used. If you plan to use it, then you need to supply a Discord webhook URL in the script. If you don't plan to use Discord then you can comment out the command in the script and the sequence will run without error (although also without any Discord notifications).
+
 
 
 
