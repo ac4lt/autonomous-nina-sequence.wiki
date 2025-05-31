@@ -57,6 +57,10 @@ This template is used to provide default values for the variables that affect th
 | has_flat_panel_cover | boolean | set to true if your flat panel operates as a lens cover (like a Flip-Flat) |
 | in_shared_observatory | boolean| set to true if your are in a shared observatory where you don't control the roof |
 
+# Custom Power On 1 Template
+
+This template is called after the startup.bat external script is called. In it, you should do any pre-requisites required before Nina can 
+
 # Scripts
 
 The sequence expects two external scripts to exist. These are used to do things that currently aren't possible to do within NINA. The sequence expects them to exist but they need not actually do anything. The release zip file for the sequence contains scripts you can use. The startup and shutdown scripts contain a single comment and may be used as is. 
