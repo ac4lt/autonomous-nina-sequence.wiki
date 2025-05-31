@@ -1,58 +1,65 @@
-The sequence supplies hooks for customization through the use of NINA templates. These templates are named custom-xxxx.template.json and are located in the templates subdirectory. 
+The sequence supplies hooks for customization through the use of NINA templates. These templates are named custom-xxxx.template.json and are located in the templates subdirectory. These are the custom templates:
 
-# Variables and Constants
+* custom close shutter.template.json
+* custom open shutter.template.json
+* custom park scope 1.template.json
+* custom park scope 2.template.json
+* custom power off.template.json
+* custom power on 1.template.json
+* custom power on 2.template.json
+* custom variable initialization.template.json
+* custom warm camera.template.json
 
-By convention, constants have uppercase names (e.g. THIS_OBSERVATORY) and variables have lowercase names (e.g. get_darks). Variables have an initial value which is set the first time the Define Variable instruction is executed by the sequencer. The also have a current value. This current value can be changed at any time in a running sequence and this is how darks are requested by the user.
+These are the places where you can customize the sequence operation for your own particular setup. None are required except for "custom variable initialization". The one does need to be modified for your own needs.
 
-# Observatory-specific Instructions
+# custom variable initialization template
 
-The THIS_OBSERVATORY constant is used to identify which set of equipment the sequence should power on and power off. For example, here is an example for the pre-defined SRO_PW14 observatory:
+This template is used to provide default values for the variables that affect the behavior of the sequence.
 
-<img width="759" alt="Screenshot 2024-01-03 at 3 53 49 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/80f9f1fb-a825-4592-9559-933297bc9580">
-<img width="759" alt="Screenshot 2024-01-03 at 3 54 05 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/c76172f8-86b0-443a-8556-8116fd12ce5e">
-
-Here are the general groups of variables you need to set for your observatory:
-
-- desired_camera_temperature
-
-This is the temperature to which you want your camera cooled.
-
-- get_(bb|nb)_bin(1|2)_(darks|bias)
-
-Set these variable to 1 to instruct the sequence to take the darks or biases and 0 to not take them. The naming convention is
-- bb is intended as a dark or bias for a broadband sub 
-- nb is intended as a dark or bias for a narrowband sub
-- bin1 or bin2 is for camera binning
-- bias or dark is for the type of calibration frame
-
-Here's how to interpret one: get_nb_bin1_darks is the variable to enable or disable darks intended for bin1 narrowband lights
-
-- get_xx_flat_darks
-
-If you are using flat darks (matched dark length frames to your flat exposure length instead of bias) then you can set any of these to 1 to enable getting flat darks. The naming convention is the first letter of the filter name followed by a number to indicate the binning. For example, get_o1_flat_darks is the variable to enable or disable flat darks for bin1 O-III.
-
-- (bb|nb)_bin(1|2)_gain
-- (bb|nb)_bin(1|2)_offset
-
-These variables are used to set the gain and offset for CMOS cameras when getting darks and biases. The are named in the same manner as the variable to enable or disable darks or biases so bb_bin2_gain is the variable for setting the gain for getting the broadband bin2 darks.
-
-If you are using a camera with fixed gain and offset then you may omit these variables.
-
-- has_flat_panel_cover
-
-Set this to 1 if your rig has a device like a flip-flat that can open and close. Set it to 0 if you do not.
-
-- in_shared_observatory
-
-Set this to 1 if you are in an observatory where you do not control the roof directly. Set it to 0 if you do control the roof.
-
-# Roof Status
-
-If you are in an observatory where you control the roof then you probably have an ASCOM Dome driver configured in NINA. The Sequencer Powerups plugin will provide us with the roof status with the RoofStatus variable. However, if your roof is controlled outside of NINA (the normal condition if you are in a shared observatory) or you don't actually have a roof because you aren't in an observatory then you need to point Sequencer Powerups at a Roof Status file. Most shared observatories provide a file that contains the current roof status. Sequencer Powerups can read that file and pass the info on to the sequence. If you aren't in an observatory then make a file that contains the single word "OPEN" and set Sequencer Powerups to look for "OPEN" and it will report that the "roof" is always open.
+| variable    | type    | description                                                                |
+|-------------|---------|----------------------------------------------------------------------------|
+| observatory | string  | the name for your observatory                                              |
+| max_cycles  | integer | the number of nights the sequence will run without stopping (must be >= 1) |
+| desired_camera_temperature | integer | the desired set point for your camera temperature |
+| dark and bias settings |
+| get_bb_bin1_bias | boolean | true to acquire bin1 bias frames for broadband calibration |
+| get_bb_bin2_bias | boolean | true to acquire bin2 bias frames for broadband calibration |
+| get_bb_bin1_darks | boolean | true to acquire bin1 dark frames for broadband calibration |
+| get_bb_bin2_darks | boolean | true to acquire bin2 dark frames for broadband calibration |
+| get_nb_bin1_bias | boolean | true to acquire bin1 bias frames for narrowband calibration |
+| get_nb_bin1_darks | boolean | true to acquire bin1 dark frames for narrowband calibration |
+| get_l1_flat_darks | boolean | true to acquire bin1 flat darks for the luminance filter |
+| get_r1_flat_darks | boolean | true to acquire bin1 flat darks for the red filter |
+| get_g1_flat_darks | boolean | true to acquire bin1 flat darks for the green filter |
+| get_b1_flat_darks | boolean | true to acquire bin1 flat darks for the blue filter |
+| get_r2_flat_darks | boolean | true to acquire bin2 flat darks for the red filter |
+| get_g2_flat_darks | boolean | true to acquire bin2 flat darks for the green filter |
+| get_b2_flat_darks | boolean | true to acquire bin2 flat darks for the blue filter |
+| get_h1_flat_darks | boolean | true to acquire bin1 flat darks for the hydrogen-alpha filter |
+| get_o1_flat_darks | boolean | true to acquire bin1 flat darks for the O-III filter |
+| get_s1_flat_darks | boolean | true to acquire bin1 flat darks for the S-II filter |
+| times for the sub exposure types you use | these must match what you use in Target Scheduler |
+| bb_bin1_exposure_time | integer | length (in seconds) of your bin1 broadband exposures |
+| nb_bin1_exposure_time | integer | length (in seconds) of your bin1 narrowband exposures |
+| bb_bin2_exposure_time | integer | length (in seconds) of your bin2 broadband exposures |
+| gain for the subexposure types you use | these must match what you use in Target Scheduler | not used if your camera does not support setting gain |
+| bb_bin1_gain | integer | gain for your bin1 broadband exposures |
+| nb_bin1_gain | integer | gain for your bin1 narrowband exposures |
+| bb_bin2_gain | integer | gain for your bin2 broadband exposures |
+| offset for the subexpousre types you use | these must match what you use in Target Scheduler | not used if your camera does not support setting gain |
+| bb_bin1_offset | integer | offset for your bin1 broadband exposures | 
+| nb_bin1_offset | integer | offset for your bin1 narrowband exposures |
+| bb_bin2_offset | integer | offset for your bin2 broadband exposures | 
+| get_flats_when_unsafe | boolean | set to true if you want to allow flat acquisition during unsafe periods |
+| get_darks_when_unsafe | boolean | set to true if you want to allow dark acquisition during unsafe periods |
+| get_flats_when_daytime | boolean | set to true if you want to allow flat acquisition during daytime periods | 
+| get_darks_when_daytime | boolean | set to true if you want to allow dark acquisition during daytime periods |
+| has_flat_panel_cover | boolean | set to true if your flat panel operates as a lens cover (like a Flip-Flat) |
+| in_shared_observatory | boolean| set to true if your are in a shared observatory where you don't control the roof |
 
 # Scripts
 
-The sequence expects three external scripts to exist. These are used to do things that currently aren't possible to do within NINA. The sequence expects them to exist but they need not actually do anything. The release zip file for the sequence contains scripts you can use. The startup and shutdown scripts contain a single comment and may be used as is. The SendToDiscord script needs to have a Discord webhook URL added to work. You can configure a webhook from within Discord (or have your server admin provide you with the hook).
+The sequence expects two external scripts to exist. These are used to do things that currently aren't possible to do within NINA. The sequence expects them to exist but they need not actually do anything. The release zip file for the sequence contains scripts you can use. The startup and shutdown scripts contain a single comment and may be used as is. 
 
 ## startup.bat
 
@@ -62,10 +69,9 @@ This script is called from the "power on" template. This is called after any obs
 
 This is called from the "power off" container in the main sequence. It is called after the sequence disconnects from all the equipment (except for Switch, Observing Conditions and Safety Monitor) and after any observatory-specific NINA sequence happens. It can be used to turn off power when there is no ASCOM switch driver available. Users of 10micron mounts can use it to "pulse" the mount to turn it off. As with startup, any power off related activities that can't be done from NINA but can be done from a Windows batch file can be done here.
 
-## SendToDiscord.bat
+# Roof Status
 
-Although the Discord Alert plugin is a convenient way to send Discord messages from within NINA, it can't send formatted messages that show the state of the sequence, particularly the value of Sequencer Powerups variables. This script is used in those cases where the Discord Alert plugin cant' be used. If you plan to use it, then you need to supply a Discord webhook URL in the script. If you don't plan to use Discord then you can comment out the command in the script and the sequence will run without error (although also without any Discord notifications).
-
+If you are in an observatory where you control the roof then you probably have an ASCOM Dome driver configured in NINA. The Sequencer Powerups plugin will provide us with the roof status with the RoofStatus variable. However, if your roof is controlled outside of NINA (the normal condition if you are in a shared observatory) or you don't actually have a roof because you aren't in an observatory then you need to point Sequencer Powerups at a Roof Status file. Most shared observatories provide a file that contains the current roof status. Sequencer Powerups can read that file and pass the info on to the sequence. If you aren't in an observatory then make a file that contains the single word "OPEN" and set Sequencer Powerups to look for "OPEN" and it will report that the "roof" is always open.
 
 
 
