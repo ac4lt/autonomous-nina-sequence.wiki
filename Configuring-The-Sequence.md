@@ -1,10 +1,4 @@
-There are two global constants that must be defined for the sequence to work properly. These are named THIS_OBSERVATORY and RUN_CONTINUOUSLY. They are defined on the Sequencer Powerups page in NINA.
-
-<img width="1005" alt="Screenshot 2024-01-19 at 1 21 19 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/b8f52194-1311-4b7b-b282-a47e7311bfa0">
-
-Set THIS_OBSERVATORY to the integer you have chosen for your rig. The sequence comes from the repository with six predefined observatories so choose a number larger than that for your setup. Note that although the sequence defines the observatory names as constants (e.g. the constant SRO_PW14 is defined as 1 and DSOC_CERAVOLO is defined as 2), you can only use those constant names in the sequence. In the Sequencer Powerups configuration screen you must use the integer value (so 7 and not MY_SETUP assuming that's the constant you define in the sequence).
-
-If you want the sequence to run forever so long as unfinished targets exist in the Target Scheduler database, set RUN_CONTINUOUSLY to 1. If you want the sequence to run one night and then stop, set it to 0.
+The sequence supplies hooks for customization through the use of NINA templates. These templates are named custom-xxxx.template.json and are located in the templates subdirectory. 
 
 # Variables and Constants
 
