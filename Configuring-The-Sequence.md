@@ -12,6 +12,26 @@ The sequence supplies hooks for customization through the use of NINA templates.
 
 These are the places where you can customize the sequence operation for your own particular setup. None are required except for "custom variable initialization". The one does need to be modified for your own needs.
 
+# custom park scope 1 template
+
+This template is called before parking the telescope. If you need to take any action prior to parking the mount, do it here.
+
+# custom park scope 2 template
+
+This template is called immediately after parking the mount. If you need to take any action after the park operation, you can do that here.
+
+# custom power off template
+
+This is called after the sequence has disconnected from all equipment (except for the switch, weather and safety monitor devices). If you aren't using an ASCOM switch, this provides a place to perform custom power off operations.
+
+# custom power on 1 template
+
+This template is called after the startup.bat external script is called. In it, you should do any pre-requisites required before Nina can connect to the equipment.
+
+# custom power on 2 template
+
+This template is called after the sequence connects to the equipment. It can be used to do any setup that needs to happen. For example, some domes need to be homed before use. 
+
 # custom variable initialization template
 
 This template is used to provide default values for the variables that affect the behavior of the sequence.
@@ -57,9 +77,9 @@ This template is used to provide default values for the variables that affect th
 | has_flat_panel_cover | boolean | set to true if your flat panel operates as a lens cover (like a Flip-Flat) |
 | in_shared_observatory | boolean| set to true if your are in a shared observatory where you don't control the roof |
 
-# Custom Power On 1 Template
+# custom warm camera template
 
-This template is called after the startup.bat external script is called. In it, you should do any pre-requisites required before Nina can 
+The default implementation of this template calls Nina's "warm camera" instruction. It is unlikely that you will need to change it. However, we have encountered a problem with FLI cameras causing the "warm camera" instruction to hang so this hook was create to enable the user to provide an alternate implementation. See the "DSOC Ceravolo" implementation for an example.
 
 # Scripts
 
