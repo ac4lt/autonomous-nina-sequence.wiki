@@ -1,54 +1,44 @@
-<img width="1520" alt="Screenshot 2024-01-03 at 4 09 07 PM" src="https://github.com/ac4lt/autonomous-nina-sequence/assets/13646556/e96c116b-0d2a-4baa-9c33-d4d8cc56fc4e">
+<img width="939" alt="Screenshot 2025-06-13 at 4 40 36 PM" src="https://github.com/user-attachments/assets/76e7a1ec-740e-49fd-a453-a84634a7c82c" />
 
+The sequence itself is inside a container called "loop forever(ish)". The "(ish)" is because the sequence will run for as many nights as you configure in the max_cycles variable (set in the custom variable initialization template). By default this is 1 but you can set it as high as you like. It is recommended that you do let the sequence end occasionally. At this point, restart Nina and you can install any plugin or application updates if desired. For example, if max_cycles is set to 100 then the sequence will run for 100 nights or until Target Scheduler runs out of active projects.
 
-The sequence itself is inside a container called "loop forever(ish)". The "(ish)" is because the sequence will end normally if Target Scheduler has no more active targets but, if RUN_CONTINUOUSLY is set to 1 and there are unfinished, active targets in the Target Scheduler database it will run forever.
+The section before the loop container is primarily for initialization. The "initialization" container is where all sequence variables are defined. Next, the "custom variable initialization" template is called setting defaults that are specific to the observatory. This should be customized for your observatory. In it you define what exposure lengths you are using for darks, what types of darks you use, what gains and offsets you use, and other setting that are specific to each set of equipment.
 
 Within Loop Forever(ish) there are several other containers each dedicated to a single purpose.
 
 - check option consistency
-- day loop
-- evening flats
-- wait for dark enough
-- night loop
-- turn flat panel off
-- morning flats
-- power off
-- handle transition to next day
+- handle dawn through noon
+- handle noon through nautical dusk
+- handle astronomical dusk, night and astronomical dawn
+- report work
+- handle nautical and civil dawn
+
+Each "handle ..." container is responsible for a different time of day. It is structured the way it is because the "day" for Nina starts at noon. 
 
 #  Check Option Consistency
 
 This container is responsible for producing warnings if darks have been requested but no windows have been configured to acquire them. It also produces a warning if at least one flat window has been enabled.
 
-# Daytime Loop
+# handle dawn through noon, handle noon through nautical dusk, handle nautical and civil dawn
 
-This loop runs until 45 minutes until sunset. It will check (using a Target Scheduler instruction) every 15 minutes to see if flats need to be taken (if daytime is an allowable window). If darks are requested by the user (by setting need_darks to 1) then the loop will begin taking darks at the earliest opportunity (if daytime is an allowable window).
+These three containers are all structured the same way. They all call the template "handle non-imaging time period". That template is what is responsible for handling all the non-imaging time. It does the following:
 
-The loop will stop taking flats or darks if the roof opens. If the roof closes before the loop finishes it will resume.
+1. Ask Target Scheduler to get flats if needed (if daytime flat collection is enabled).
+2. Get darks if darks have been requested
+3. Wait until the time period expires
 
-# Evening Flats
+While in the wait period, the user can set the variable "need_darks" to True (1) to trigger dark collection. If possible, the sequence will power up the equipment and collect the number and type of configured dark frames (set in "custom variable initialization") until completion or the time period expires. If the time period does expire, the sequence will continue acquiring darks in subsequent time periods until it completes. Darks will be stored in a folder named "calibration".
 
-During the period from sunset + 15 minutes until nautical dusk - 2 minutes the sequence will acquire flats if requested
+The simplest way to trigger darks is through the Powerups Pane on the imaging tab. Set the value to True or 1 and the sequence will get darks at the next chance.
 
-# Wait For Dark Enough
+# handle astronomical dusk, night, and astronomical dawn
 
-This container simply waits until it is dark enough. It simply waits until 60 minutes before astronomical dusk. The reason for being so early is that if no flats or darks have been requested then the camera will need time to cool and stabilize.
+This container is responsible for all light frame acquisition. If conditions are safe it calls Target Scheduler which handles all the data collection. Since Target Scheduler permits operations during astronomical twilight, the sequence covers that time period although most people restrict operation to astronomical night.
 
-# Night Loop
+If conditions are unsafe, then the sequence parks the telescope and goes into a wait state. If unsafe flat collection is enabled, the sequence will ask Target Scheduler if any flats are needed. These are only collected when the roof is closed to avoid possibly disturbing other users in a shared observatory if you happen to define unsafe conditions more conservatively than other users. If flats compete or are not needed then darks are collected if unsafe dark collection is enabled and darks have been requested. If darks complete or were not requested then the sequence waits until safe conditions exist (or nautical dawn occurs). As with the non-imaging-period containers, the user can trigger darks by setting "need_darks" to True (1).
 
-This is where all the imaging and safety management happens.
+If conditions become safe then control is returned to Target Scheduler.
 
-# Turn Flat Panel Off
+# report work
 
-If the window for getting flats during unsafe conditions is active then it is possible for that flat acquisition process to be interrupted if conditions become safe. Although the sequence tries to make sure the panel is turned off if that happens this is just some insurance to make sure it is off.
-
-# Morning Flats
-
-If requested, flats are acquired between nautical dawn and sunrise - 15 minutes.
-
-# Power Off
-
-The equipment is powered off here unless daytime darks or flats are still needed. In that case this doesn't power down.
-
-# Handle Transition To Next Day
-
-NINA's day begins at sunrise. We need to wait until then before we let the loop complete so that we'll be ready to begin the next day's (and night's imaging). If daytime darks are requested we'll use this wait time to get a head start on the darks for the day.
+At the end of the night the sequence reports back on which targets were worked on. Which, if any, completed light frame acquisition and also increments the cycle count.
