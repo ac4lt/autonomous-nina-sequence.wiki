@@ -42,12 +42,10 @@ This template is used to provide default values for the variables that affect th
 | max_cycles  | integer | the number of nights the sequence will run without stopping (must be >= 1) |
 | desired_camera_temperature | integer | the desired set point for your camera temperature |
 | dark and bias settings |
-| get_bb_bin1_bias | boolean | true to acquire bin1 bias frames for broadband calibration |
-| get_bb_bin2_bias | boolean | true to acquire bin2 bias frames for broadband calibration |
-| get_bb_bin1_darks | boolean | true to acquire bin1 dark frames for broadband calibration |
-| get_bb_bin2_darks | boolean | true to acquire bin2 dark frames for broadband calibration |
-| get_nb_bin1_bias | boolean | true to acquire bin1 bias frames for narrowband calibration |
-| get_nb_bin1_darks | boolean | true to acquire bin1 dark frames for narrowband calibration |
+| dark_length_array | numeric array | the value at each index defines a dark sub length (use 0 for bias subs) |
+| dark_gain_array | integer array | the value at each index defines the gain to use for the corresponding dark length |
+| dark_offset_array | integer array | the value at each index defines the offset to use for the corresponding dark length (defaults to 0 if not supplied) |
+| dark_binning_array | integer array | the value at each index defines the binning to use for the corresponding dark length (values should be 1, 2, 3 or 4) |
 | get_l1_flat_darks | boolean | true to acquire bin1 flat darks for the luminance filter |
 | get_r1_flat_darks | boolean | true to acquire bin1 flat darks for the red filter |
 | get_g1_flat_darks | boolean | true to acquire bin1 flat darks for the green filter |
@@ -62,11 +60,11 @@ This template is used to provide default values for the variables that affect th
 | bb_bin1_exposure_time | integer | length (in seconds) of your bin1 broadband exposures |
 | nb_bin1_exposure_time | integer | length (in seconds) of your bin1 narrowband exposures |
 | bb_bin2_exposure_time | integer | length (in seconds) of your bin2 broadband exposures |
-| gain for the subexposure types you use | these must match what you use in Target Scheduler | not used if your camera does not support setting gain |
+| gain for the flat dark subexposure types you use | these must match what you use in Target Scheduler | ignored if your camera does not support setting gain |
 | bb_bin1_gain | integer | gain for your bin1 broadband exposures |
 | nb_bin1_gain | integer | gain for your bin1 narrowband exposures |
 | bb_bin2_gain | integer | gain for your bin2 broadband exposures |
-| offset for the subexpousre types you use | these must match what you use in Target Scheduler | not used if your camera does not support setting gain |
+| offset for the flat dark subexpousre types you use | these must match what you use in Target Scheduler | ignored if your camera does not support setting offset |
 | bb_bin1_offset | integer | offset for your bin1 broadband exposures | 
 | nb_bin1_offset | integer | offset for your bin1 narrowband exposures |
 | bb_bin2_offset | integer | offset for your bin2 broadband exposures | 
